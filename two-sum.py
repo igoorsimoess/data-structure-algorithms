@@ -23,19 +23,14 @@ def get_target(nums: list[int], target: int = target) -> tuple[int, int]:
 
 
 def find_sum(nums: list[int], target: int = target) -> tuple[int, int]:
-    # stores the complement to the target
     values = {}
 
-    for idx, item in enumerate(nums):
+    for idx, item in enumerate(nums):  # gets value and index
         if values.get(item) is not None:
-            item = values.get(item)
-            return (item, idx)
+            return (values[item], idx)
 
         complement = target - item
-        # hashmap receives {complement: position} e.g.: {-6: 2}
         values[complement] = idx
-
-    print(f"values: {values}")
 
 
 # Tests
